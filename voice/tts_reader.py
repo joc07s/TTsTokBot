@@ -167,7 +167,7 @@ async def main():
             mensajes = leer_chat()
             for msg in mensajes:
                 texto = msg.get("texto", "") or msg.get("comentario", "")
-                usuario = limpiar_nombre_usuario(msg.get("usuario", "Desconocido"))
+                usuario = limpiar_nombre_usuario(msg.get("usuario_chat", "Desconocido"))
                 clave = ("chat", usuario, texto)
                 if clave not in mensajes_previos:
                     if es_texto_valido(texto):
@@ -180,12 +180,11 @@ async def main():
             # --- Regalos ---
             regalos = leer_gifts()
             for gift in regalos:
-                usuario = limpiar_nombre_usuario(msg.get("usuario", "Desconocido"))
+                usuario_regalo = limpiar_nombre_usuario(gift.get("usuario_gift", "Desconocido"))
                 regalo = gift.get("regalo", "regalo misterioso")
-                monedas = gift.get("monedas", 0)
-                clave = ("gift", usuario, regalo, monedas)
+                clave = ("gift", usuario_regalo, regalo)
                 if clave not in mensajes_previos:
-                    texto_gift = f"{usuario} ha enviado {regalo}. Muchas gracias por tu apoyo!!!."
+                    texto_gift = f"{usuario_regalo} ha enviado {regalo}. Muchas gracias por tu apoyo!!!."
                     print(f"🎁 {texto_gift}")
                     await speak(texto_gift)
                     mensajes_previos.add(clave)
